@@ -402,3 +402,28 @@ class ProductOfNumbers:
             x -= 1
             f = f^True
         return f
+
+
+class Cashier:
+    #1357. Apply Discount Every n Orders
+    def __init__(self, n: int, discount: int, products: list[int], prices: list[int]):
+        self.n=n
+        self.dic={}
+        self.dis=discount
+        l=len(prices)
+        for i in range(l):
+            self.dic[products[i]]=prices[i]
+        self.count=0
+
+
+    def getBill(self, product: list[int], amount: list[int]) -> float:
+        bill=0
+        self.count += 1
+        l=len(amount)
+        for i in range(l):
+            bill += amount[i]*self.dic[product[i]]
+        if self.count==self.n:
+            self.count=0
+            bill *= ((100-self.dis)/100)
+        return bill
+
